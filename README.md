@@ -191,6 +191,7 @@ In order to produce a uniquely identifiable distribution:
 Feedstock Maintainers
 =====================
 
+* [@conda-forge/ruby](https://github.com/orgs/conda-forge/teams/ruby/)
 * [@janjagusch](https://github.com/janjagusch/)
 * [@svengiegerich](https://github.com/svengiegerich/)
 
