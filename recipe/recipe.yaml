@@ -1,0 +1,57 @@
+schema_version: 1
+
+context:
+  name: uri_template
+  version: "0.7.0"
+  ruby_min: "3.3"
+
+package:
+  name: rb-uri_template
+  version: ${{ version }}
+
+source:
+  url: https://rubygems.org/downloads/${{ name }}-${{ version }}.gem
+  sha256: 312c8fe13700db86ac9d05ea997af3db03abdf50c65b1801d775bc7a695f185d
+
+build:
+  number: 2
+  noarch: generic
+  script:
+    - gem install -N -l -V --norc --ignore-dependencies ${{ name }}-${{ version }}.gem
+    - gem unpack ${{ name }}-${{ version }}.gem
+
+requirements:
+  host:
+    - ruby ${{ ruby_min }}.*
+  run:
+    - ruby >=${{ ruby_min }}
+
+tests:
+  - package_contents:
+      files:
+        - share/rubygems/gems/${{ name }}-${{ version }}/lib/uri_template.rb
+        - share/rubygems/specifications/${{ name }}-${{ version }}.gemspec
+  - script:
+      - ruby -r uri_template -e 'exit 0'
+    requirements:
+      run:
+        - ruby ${{ ruby_min }}.*
+  - script:
+      - ruby -r uri_template -e 'exit 0'
+    requirements:
+      run:
+        - ruby 4.0.*
+
+about:
+  homepage: https://rubygems.org/gems/uri_template
+  license: MIT
+  license_file: LICENSE
+  summary: A templating system for URIs, which implements RFC6570 and Colon based URITemplates in a clean and straight forward way
+  documentation: https://www.rubydoc.info/gems/uri_template
+  repository: https://github.com/hannesg/uri_template
+
+extra:
+  recipe-maintainers:
+    - svengiegerich
+    - janjagusch
+    - conda-forge/ruby
